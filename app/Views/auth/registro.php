@@ -31,7 +31,7 @@
                     </button>
                     
                     <p class="text-center small">
-                        ¿Ya tienes cuenta? <a href="<?= base_url('auth/login') ?>" class="text-rosa fw-bold text-decoration-none">Inicia sesión</a>
+                        ¿Ya tienes cuenta? <a href="<?= base_url('login') ?>" class="text-rosa fw-bold text-decoration-none">Inicia sesión</a>
                     </p>
                 </form>
             </div>

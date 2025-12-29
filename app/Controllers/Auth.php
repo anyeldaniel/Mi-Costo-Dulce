@@ -46,4 +46,50 @@ class Auth extends BaseController
     // Redirige al login con un mensaje de despedida
     return redirect()->to(base_url('login'))->with('mensaje', '¡Sesión cerrada! Gracias por trabajar en Mi Costo Dulce.');
 }
+
+/**
+     * Muestra la vista de registro de nuevos usuarios
+     */
+    public function registro()
+    {
+        return view('auth/registro');
+    }
+
+    public function registrar()
+    {
+        $model = new UsuarioModel();
+ 
+       $nombre_negocio = $this->request->getPost('nombre_negocio');
+        $email = $this->request->getPost('email');  
+        $password = $this->request->getPost('password');
+
+        if ($model->where('Correo', $email)->first()) {
+            return redirect()->back()->with('error', 'El correo ya está registrado.');
+        }
+
+        if (strlen($password) < 6) {
+            return redirect()->back()->with('error', 'La contraseña debe tener al menos 6 caracteres.');
+        }
+        
+        if (empty($nombre_negocio) || empty($email) || empty($password)) {
+            return redirect()->back()->with('error', 'Todos los campos son obligatorios.');
+        }
+
+        $data = [
+            'Nombre' => $nombre_negocio,
+            'Correo' => $email,
+            'Contraseña' => password_hash($password, PASSWORD_BCRYPT)
+        ];
+      
+
+        $model->insert($data);
+
+        return redirect()->to(base_url('login'))->with('mensaje', 'Registro exitoso. ¡Bienvenido a Mi Costo Dulce!');
+    }
+
+    public function recuperar()
+    {
+        return view('auth/recuperar');
+    }
+
 }

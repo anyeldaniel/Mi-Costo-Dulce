@@ -24,8 +24,8 @@
                     </button>
                     
                     <div class="d-flex justify-content-between small">
-                        <a href="<?= base_url('auth/recuperar') ?>" class="text-muted text-decoration-none">¿Olvidaste la clave?</a>
-                        <a href="<?= base_url('auth/registro') ?>" class="text-rosa text-decoration-none fw-bold">Crear cuenta</a>
+                        <a href="<?= base_url('recuperar') ?>" class="text-muted text-decoration-none">¿Olvidaste la clave?</a>
+                        <a href="<?= base_url('registro') ?>" class="text-rosa text-decoration-none fw-bold">Crear cuenta</a>
                     </div>
                 </form>
             </div>
